@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brightspace bridge</title>
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icon.svg" alt="" width="28" height="28">
+      <h1>Brightspace bridge</h1>
+    </div>
+    <div class="status-line"><span id="site"></span><span id="status">Starting…</span></div>
+  </header>
+
+  <main>
+    <div id="fatal" class="notice error" hidden></div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>What to download</h2>
+        <p class="hint">These rules apply to every course unless you give a course its own rules below.</p>
+        <div id="globalCats" class="cats"></div>
+        <label class="field">
+          <span>Skip items whose title or module name contains (comma or one per line)</span>
+          <textarea id="globalKw" rows="3" placeholder="e.g. lecture recording, solutions"></textarea>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Options</h2>
+        <label class="field">
+          <span>Folder inside your Downloads folder</span>
+          <input id="rootFolder" type="text" placeholder="Brightspace">
+        </label>
+        <label class="check"><input id="numberPrefix" type="checkbox"> Number files and folders to keep Brightspace's order</label>
+        <label class="check"><input id="skipDownloaded" type="checkbox"> Skip files already downloaded (only get new or updated ones)</label>
+        <label class="field inline">
+          <span>Simultaneous downloads</span>
+          <select id="concurrency"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select>
+        </label>
+        <div class="row">
+          <button id="forget" class="ghost" type="button">Forget download history</button>
+          <button id="allowSite" class="ghost" type="button" hidden>Always allow on this site</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" id="coursesSec">
+      <div class="section-head">
+        <h2>Courses</h2>
+        <div class="row">
+          <label class="check small"><input id="showInactive" type="checkbox"> Show past courses</label>
+          <button id="selAll" class="ghost small" type="button">Select all</button>
+          <button id="selNone" class="ghost small" type="button">Select none</button>
+        </div>
+      </div>
+      <div id="courses" class="courses"><p class="hint">Loading your courses…</p></div>
+      <div class="actions">
+        <button id="retry" class="ghost" type="button" hidden>Retry connection</button>
+        <button id="scan" class="primary" type="button" disabled>Scan selected courses</button>
+      </div>
+    </section>
+
+    <section class="card" id="previewSec" hidden>
+      <div class="section-head">
+        <h2>Preview</h2>
+        <label class="check small"><input id="showSkipped" type="checkbox" checked> Show skipped items</label>
+      </div>
+      <p id="summary" class="summary"></p>
+      <div id="preview"></div>
+      <div class="actions sticky">
+        <div class="progress-wrap" id="progressWrap" hidden>
+          <progress id="progress" value="0" max="1"></progress>
+          <span id="progressText"></span>
+        </div>
+        <button id="stop" class="ghost" type="button" hidden>Stop</button>
+        <button id="download" class="primary" type="button">Download</button>
+      </div>
+      <div id="log" class="log" hidden></div>
+    </section>
+  </main>
+
+  <script src="lib.js"></script>
+  <script src="manager.js"></script>
+</body>
+</html>

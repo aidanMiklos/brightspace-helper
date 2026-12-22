@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "Brightspace helper",
+  "version": "2.0.0",
+  "description": "Downloads your Brightspace (D2L) course files into tidy folders, and can send your grades to a homebase start page on this computer. Uses the tab you are signed in to; never sees your password.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "brightspace-helper@aidanmiklos",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "browser_action": {
+    "default_title": "Brightspace helper",
+    "default_icon": "icon.svg",
+    "default_popup": "popup.html"
+  },
+  "background": { "scripts": ["background.js"] },
+  "permissions": [
+    "storage",
+    "downloads",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "notifications",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_permissions": ["*://*/*"]
+}
