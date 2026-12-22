@@ -52,8 +52,8 @@ X-Homebase: 1
   "origin": "https://school.brightspace.com",
   "courses": [{
     "org_unit": "123456",                 // Brightspace's course id; courses are matched on it
-    "name": "Intro to Databases",
-    "code": "CS 3005",
+    "name": "Intro to Programming",
+    "code": "CS 101",
     "scheme": "percent",                  // or "points": the course counts points instead of weights
     "final": {"display": "84 %", "score": 84, "out_of": 100},   // or null
     "items": [{
